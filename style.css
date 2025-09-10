@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap');
+
+* {
+  font-family: "Lexend", sans-serif;
+}
+
+/* MD3-like elevation system: soft, layered shadows + optional surface tint overlay */
+:root {
+  /* Shadow opacities tuned for MD3 feel (softer, more diffused) */
+  --md3-shadow-umbra: 0.30;     /* primary hard edge */
+  --md3-shadow-penumbra: 0.15;  /* wide soft blur */
+
+  /* Surface & tint for overlay (used mainly in dark mode) */
+  --md3-surface: #ffffff;
+  --md3-surface-tint: #6750A4;  /* example brand/tone color */
+  --md3-overlay-opacity-1: 0.05;
+  --md3-overlay-opacity-2: 0.08;
+  --md3-overlay-opacity-3: 0.11;
+  --md3-overlay-opacity-4: 0.12;
+  --md3-overlay-opacity-5: 0.14;
+}
+
+.elev {
+  background: var(--md3-surface);
+  border-radius: 12px;
+  position: relative;
+}
+
+/* Optional tonal elevation overlay (recommended for dark themes) */
+.elev[data-overlay]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--md3-surface-tint);
+  opacity: 0; /* set per level below */
+}
+
+/* Elevation shadows (1–5). Two-layer shadow for MD3-style depth */
+.elev-1 {
+  box-shadow:
+    0 1px 2px 0 rgba(0,0,0,var(--md3-shadow-umbra)),
+    0 1px 3px 1px rgba(0,0,0,var(--md3-shadow-penumbra));
+}
+.elev-1[data-overlay]::before { opacity: var(--md3-overlay-opacity-1); }
+
+.elev-2 {
+  box-shadow:
+    0 1px 2px 0 rgba(0,0,0,var(--md3-shadow-umbra)),
+    0 2px 6px 2px rgba(0,0,0,var(--md3-shadow-penumbra));
+}
+.elev-2[data-overlay]::before { opacity: var(--md3-overlay-opacity-2); }
+
+.elev-3 {
+  box-shadow:
+    0 1px 3px 0 rgba(0,0,0,var(--md3-shadow-umbra)),
+    0 4px 8px 3px rgba(0,0,0,var(--md3-shadow-penumbra));
+}
+.elev-3[data-overlay]::before { opacity: var(--md3-overlay-opacity-3); }
+
+.elev-4 {
+  box-shadow:
+    0 2px 3px 0 rgba(0,0,0,var(--md3-shadow-umbra)),
+    0 6px 10px 4px rgba(0,0,0,var(--md3-shadow-penumbra));
+}
+.elev-4[data-overlay]::before { opacity: var(--md3-overlay-opacity-4); }
+
+.elev-5 {
+  box-shadow:
+    0 4px 4px 0 rgba(0,0,0,var(--md3-shadow-umbra)),
+    0 8px 12px 6px rgba(0,0,0,var(--md3-shadow-penumbra));
+}
+.elev-5[data-overlay]::before { opacity: var(--md3-overlay-opacity-5); }
+
+/* Dark theme example: enable tonal overlay and adjust surface */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --md3-surface: #121212;
+    /* Keep the same tint color or update to your brand tone */
+  }
+}
+
+body {
+  padding: 0;
+  margin: 0;
+}
+.navbar {
+  background: #D5F2DD;
+  padding: 10px 20px;
+  margin: 0;
+}
+.navbar-title {
+  color: black;
+  font-size: 20px;
+  font-weight: bold;
+  margin: 0;
+} 
+.welcome {
+  text-align: center;
+}
+.welcome .title {
+  font-size: 30px;
+  font-weight: bold;
+  margin-block: 10px;
+}
+.news-list {
+  padding: 40px;
+}
+.news-list .news-item {
+  padding: 20px;
+  border-radius: 4px;
+}
+.news-list .news-item .news-date {
+  margin-bottom: 5px;
+}
+.news-list .news-item .news-title {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+.news-description {
+  line-height: 1.5;
+}
